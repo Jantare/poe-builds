@@ -63,6 +63,13 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
     - Até 3 comandantes rodam mapas sozinhos (ficam com o ouro).
     - Mais de 100 castelos compartilhados: segurar um dá rarity, e a facção ganha um bônus menor.
   - **Shadow**: ascendências Assassin (ainda sem detalhes) e Infiltrator (mostrada em 2/12). O Infiltrator tem Expert Planning: +1 uso de recarga em todas as skills e 30% de recuperação de recarga.
+  - **Assassin vazado em 3/12** (não confirmado; prints de um post do r/PathOfExile2, organizados em https://vaal.tools/release-1-0/assassin/):
+    - Soul Collector: 1 Killstreak por Power de inimigo morto.
+    - Killstreak: bônus permanentes na área. 25 kills = +15% evasão/ES, 60 = 20 Reaper's Touch, 150 = inimigos Haunted, 250 = +8% velocidade de skill, 400 = Intimidate ao matar, 600 = até +40% de crítico, 1000 = Culling Strike em Unique. O contador reseta se ficar 8 segundos sem matar.
+    - Reaper's Touch: até 100 cargas, que dão Culling Strike em normal/magic; +15% de dano em Unique.
+    - Lethal Venom: veneno 30% mais rápido e Necrotic Poison.
+    - Prospero's Blade: Soul Contracts; bosses únicos soltam Prospero's Coins (equipa 2).
+    - Ascendância de mapear rápido: combina com o Plano B.
   - Ligas de 4 em 4 meses em 2027 (abril, agosto e dezembro). O lançamento deve ser 11/12 às 16h de Brasília (19:00 UTC, segundo a Microsoft Store).
 - **Farm planejada: Ritual + Breach** (escalam com densidade) atrás de **Headhunter e Mageblood**; Omens e uniques novos do Ritual, catalisadores e Genesis Tree da Breach. Atlas da 1.0 com ~75 pontos.
 
