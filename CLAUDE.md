@@ -51,6 +51,19 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
   - Ranking das demos: 1 armadilhas, 2 veneno na adaga, 3 stealth, 4 adaga física/Sombras, 5 Blade Vortex (fraca). Eclipse (skill final) com dano baixo. Dúvida: armadilha é explosão — falta ver se limpa mapa rápido.
   - Fubgun ("The Fastest Class in 1.0", gEtYLH_XKjQ): os personagens das demos eram fracos (itens azuis, sem ascendência, 4 links), então no jogo de verdade o dano deve ser 2,5–3× maior. A **mobilidade** vem do Shroud, que reseta a recarga quando mata, num ciclo Shroud → ataque → Shroud. Stealth dá +3% de dano por ponto de Darkness (30 = +90%). Armadilhas são **ótimas em boss** (Impale com Cluster/Shrapnel → Electrocute Trap → Freezing Trap extrai), mas **fracas para limpar**; a única que limpa bem é a Null/Void Trap (caos, raio 3,2 m, aplica Engulfed in Darkness). A adaga tem boa área. Eclipse com equipamento é absurda (ele discorda do Tri). Conclusão para farmar mapa: adaga + Shroud parece melhor que armadilha pura.
   - Ainda não está na página `poe2/` (usuário preferiu esperar as notas).
+- **Notícias até 3/12** (fonte boa e com links: https://poe2.evergamer.com/every-announced-1-0-change e as páginas "1-0-news-as-of-…"). Notas ainda não saíram.
+  - **Crítico só nos itens**: sai da árvore. A árvore ganha "centenas de stats novos" e os jewels vão para dentro dos clusters.
+  - **Suportes**: rebalanceados. Penetração de fogo, frio e raio vira um suporte só; o Chain não penaliza mais o primeiro hit; o Bleed support foi removido; dá para recortar suportes.
+  - **Campanha**: Atos 5 e 6. Os Interlúdios saem da campanha e viram mapas, então a rota do TwXiaoJi muda. Poison dura ~6s.
+  - **Atlas**: ~70 nós, uns 50 na primeira Pinnacle. A mecânica se joga direto do hub depois da quest.
+  - **Liga Conquerors of Wraeclast**:
+    - Exército do Varek com batalhas na campanha; suprimentos garantidos em toda área.
+    - Tesouro do boss dá ouro e material de craft. O Reforging troca o mod escolhido por um aleatório já fractured; o Infused Blood adiciona mod específico.
+    - Castelo no endgame com facção Karui, Ezomyte ou Maraketh, uma por conta na liga.
+    - Até 3 comandantes rodam mapas sozinhos (ficam com o ouro).
+    - Mais de 100 castelos compartilhados: segurar um dá rarity, e a facção ganha um bônus menor.
+  - **Shadow**: ascendências Assassin (ainda sem detalhes) e Infiltrator (mostrada em 2/12). O Infiltrator tem Expert Planning: +1 uso de recarga em todas as skills e 30% de recuperação de recarga.
+  - Ligas de 4 em 4 meses em 2027 (abril, agosto e dezembro). O lançamento deve ser 11/12 às 16h de Brasília (19:00 UTC, segundo a Microsoft Store).
 - **Farm planejada: Ritual + Breach** (escalam com densidade) atrás de **Headhunter e Mageblood**; Omens e uniques novos do Ritual, catalisadores e Genesis Tree da Breach. Atlas da 1.0 com ~75 pontos.
 
 ## Pendências
