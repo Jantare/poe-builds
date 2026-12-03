@@ -52,7 +52,7 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
   - O Cyclone gasta ~49 de mana por segundo.
   - O combo de Buried Blades (sand) vai levar nerf.
   - O Master-at-Arms ainda não foi mostrado.
-  - Muita gente diz que é bait porque não tem número nenhum.
+  - Nos playtests ele foi considerado muito forte ("strong"). O risco é nerf antes da 1.0: o Buried Blades já foi avisado; o resto só nas notas.
   - Fonte: https://poe2.evergamer.com/duelist-builds-for-1-0 e /knight.
 - **Plano B antigo / C: Shadow (classe nova Dex/Int)** — tudo ainda é ideia até as notas da 1.0. A classe é adaga + stealth + armadilhas + Impale (não magia), então Shadow Spark ficou improvável; o mais forte nas demos foi **armadilhas** (Fire/Poison/Void Trap + Detonate + Contingency Plan, explodindo ao sair do stealth) com a adaga só para mover (Shroud, Viper Strike) no weapon swap.
   - Fontes: resumo da ExileCon dia 2 (https://pathofexile.gg/exilecon-2026-day-2) e Talkative Tri "ALL 21 PoE2 1.0 Shadow Skills" (vW0LN5QsU5A, demo da Tailândia; nomes das skills podem estar mal traduzidos).
