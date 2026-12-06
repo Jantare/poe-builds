@@ -87,6 +87,14 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
     - Lethal Venom: veneno 30% mais rápido e Necrotic Poison.
     - Prospero's Blade: Soul Contracts; bosses únicos soltam Prospero's Coins (equipa 2).
     - Ascendância de mapear rápido: combina com o Plano B.
+  - **De 3/12 a 5/12** (Rogers no playtest de Los Angeles, via P4wnyhof):
+    - Shroud + Pounce vai levar nerf antes do lançamento.
+    - O Hooded One recorta gemas de skill e de suporte por ouro.
+    - A liga traz um item que sobe 1 tier de um mod nos níveis 1 a 30.
+    - Os canalizados mantêm a stance (Blood Stance → Cyclone).
+    - Facção pode ser trocada e não tem loot exclusivo; os castelos PvP vêm no fim do endgame.
+    - Vídeos novos da GGG: hotswap controle/mouse, pausa ativa e couch co-op com duas contas.
+    - Assassin e Master-at-Arms seguiam sem showcase em 6/12.
   - Ligas de 4 em 4 meses em 2027 (abril, agosto e dezembro). O lançamento deve ser 11/12 às 16h de Brasília (19:00 UTC, segundo a Microsoft Store).
 - **Farm planejada: Ritual + Breach** (escalam com densidade) atrás de **Headhunter e Mageblood**; Omens e uniques novos do Ritual, catalisadores e Genesis Tree da Breach. Atlas da 1.0 com ~75 pontos.
 
