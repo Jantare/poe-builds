@@ -96,6 +96,14 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
     - Vídeos novos da GGG: hotswap controle/mouse, pausa ativa e couch co-op com duas contas.
     - Assassin e Master-at-Arms seguiam sem showcase em 6/12.
   - Ligas de 4 em 4 meses em 2027 (abril, agosto e dezembro). O lançamento deve ser 11/12 às 16h de Brasília (19:00 UTC, segundo a Microsoft Store).
+- **Notas da 1.0 VAZADAS (7/12, Tencent/China, traduzidas em https://poe2db.tw/us/Version_1.0.0; nomes novos podem mudar, conferir com as oficiais):**
+  - Blood Mage: **Gore Spike removido**; Sunder the Flesh não aparece (deve continuar). Novos: Blood Dominion (Domination: amaldiçoa área, inimigos viram aliados ao morrer), Blood Barbs → Exsanguinate, Tide of Blood (exige Vitality Siphon) → Blood Vessel. Stormweaver **sem mudanças** na lista.
+  - Crítico sai da árvore (com exceções); nós de máximo de cargas removidos; Supercritical 75% (era 100%); **Pitiless/Pinpoint Critical não dropam mais**. Elemental Penetration substitui as 3 penetrações. Controlled Destruction 30% (era 25%). Empowered Spark I → Charged Spark (ao gerar Power Charge, as próximas 3 magias disparam Charged Spark); II → Arctic Spark.
+  - Spark, Comet, Cast on Critical, Orb of Storms, Frost Bomb e Flame Wall **sem mudança base**. Ember Fusillade só mexe no efeito do Gemling (20% less damage).
+  - Runas de cajado/varinha buffadas: Iron 25–60% spell damage (era 20–35%), Tempest/Desert/Glacial 12–18% extra (era 6–12%), Body +75 ES.
+  - Flasks: passivas ~2× mais fortes; efeitos "durante o flask" viram duração fixa. Freeze/Pin podem ser consumidos várias vezes. Poison base 3s. Totens usam suas recargas e consomem Infusions.
+  - Cyclone, Duelist (140 passivas novas), Knight e Master-at-Arms entram, sem detalhes de números; Shadow com 166 passivas e keystone Embrace the Night (sem Spirit, Nightguard). Headhunter **nerfado** (+10–20 Str/Dex, era 20–40).
+  - Endgame: Pinnacle de mecânica dá 3 pontos de Atlas (era 6); menos mecânica aleatória no começo; runas dão 1/3 de rarity em normal. Ritual e Breach sem mudanças (22 passivas de Breach na área do Warrior).
 - **Farm planejada: Ritual + Breach** (escalam com densidade) atrás de **Headhunter e Mageblood**; Omens e uniques novos do Ritual, catalisadores e Genesis Tree da Breach. Atlas da 1.0 com ~75 pontos.
 
 ## Pendências
