@@ -109,4 +109,5 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
 ## Pendências
 - PoE 1: escolher a build nova e, se for Static Strike/Tendrils, montar a página a partir do pobb.in do guia; atualizar `NINJA` em `tools/updates_330.py` de tempos em tempos; refazer os filtros quando o NeverSink atualizar os tiers.
 - PoE 2: quando saírem as notas da 1.0, revisar tudo que está "conferir" na página `poe2/` e o plano Spark.
+- PoE 2: **estudar charms depois do lançamento** (usuário acha "uma puta mudança"). Vazado: máximo 6 slots (era 3); cinto +1–2 (era +1–3); Liberation Rune (ex-Acrobatics) na arma dá +1 slot; o usuário diz que a campanha dá 2. Ver de onde vem o 6º, se 2 Golden Charms (rarity, caro) somam ou só renovam, e o preço no poe.ninja quando a liga abrir. Plano: farmar sem Golden Charm no começo.
 - Path of Building ainda sem a árvore 3.30 (última 2.67.2): quando sair, gerar o site com a árvore nova.
