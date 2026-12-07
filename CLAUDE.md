@@ -104,6 +104,10 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
   - Flasks: passivas ~2× mais fortes; efeitos "durante o flask" viram duração fixa. Freeze/Pin podem ser consumidos várias vezes. Poison base 3s. Totens usam suas recargas e consomem Infusions.
   - Cyclone, Duelist (140 passivas novas), Knight e Master-at-Arms entram, sem detalhes de números; Shadow com 166 passivas e keystone Embrace the Night (sem Spirit, Nightguard). Headhunter **nerfado** (+10–20 Str/Dex, era 20–40).
   - Endgame: Pinnacle de mecânica dá 3 pontos de Atlas (era 6); menos mecânica aleatória no começo; runas dão 1/3 de rarity em normal. Ritual e Breach sem mudanças (22 passivas de Breach na área do Warrior).
+- **Nós das ascendências novas** (as notas vazadas não trazem; fontes: poe2db.tw/us/Knight, /Infiltrator, /Assassin, /Master-at-Arms e evergamer):
+  - Knight (wiki da comunidade): Bannerlord (escolhe banner Maraketh/Karui/Vaal/Ezomyte/Kalguuran), Esteemed Mentor (Squire), Glorious Entrance (Liberator's Chariot), Oathsworn (shrine aleatório com Valour), Honourbound (Honourbound Blade + Valour), Righteous Bastion (Guard pelo block), nó de 15% more damage/less taken com raro perto ou cercado; menores: banner, companion, Glory, armour/evasion, block.
+  - Infiltrator (vídeo da GGG de 2/12): Expert Planning (+1 uso de recarga, 30% de recuperação), Stolen Sight (keystone de Blind), Perfect Crime/Scapegoat (Shades), The Black Venom (Maligaro), The Lord's Labyrinth (Dart Trap), Cadigan's Forge (runic ward), Grand Heist (Izaro's Prototype: totens que detonam hazards).
+  - Assassin: só o vazamento (Killstreak, Reaper's Touch, Lethal Venom, Prospero's Blade). Master-at-Arms: vazamento fraco ("pode ser falso"): 3º slot de arma e qualidade da arma com efeito extra.
 - **Farm planejada: Ritual + Breach** (escalam com densidade) atrás de **Headhunter e Mageblood**; Omens e uniques novos do Ritual, catalisadores e Genesis Tree da Breach. Atlas da 1.0 com ~75 pontos.
 
 ## Pendências
