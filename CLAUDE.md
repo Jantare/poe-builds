@@ -164,6 +164,21 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
   - Mapa: evitar o mod "monsters have increased Elemental Ailment Threshold" (diminui os Comets).
   - Endgame: Ritual fica bom **depois do CI**; antes disso, ir para Expedition para escolher recompensa. Abyss: mapas com quant para dropar Omens.
   - Infernalist descartada. O guia sai no Mobalytics em 9 ou 10/12, junto com um vídeo. Vai fazer um guia novo de craft de varinha.
+  - **Vídeo do AP sobre as notas (8/12; transcrição colada pelo usuário), o que acrescenta:**
+    - CoC morto por tudo junto: sem crítico na árvore, sem Pinpoint Critical (60% more de crítico), **Charge Regulation** virou increased, energia por crítico com teto e sem o multiplicador escondido. As luvas Maligaro perdem o sentido.
+    - **Comet**: no cálculo do gatilho, o +1s de conjuração era contado duas vezes. Antes custava **300 de energia**, agora custa **240**, ou seja, ~25% mais Comets com a mesma energia.
+    - **CoEA**: **freeze gera 10 de energia por Monster Power**, shock gera 1, e ignite depende do dano em relação ao limite de ailment. O nerf de energia **só pega o ignite**. Freeze vem do Call of the Brotherhood, shock do Shaper of Storms, ignite do gain as extra fire (cajado ou jewel Heart of the Well); o Comet com infusão de fogo ajuda. O freeze vira defesa **e** dano.
+    - Adonia's Ego: antes passava de 40s; o nerf é bom para a Stormweaver ("recupera a identidade").
+    - Spark: o nerf de 1s mata a Spark pura que escala velocidade de projétil; a build dele quase não escala isso. **Projectile Acceleration** passou de 40% more para 40% increased (o II foi refeito); ele testou sem suporte de velocidade e achou igual. "Impacto imperceptível."
+    - Buffs para caster:
+      - infusions coletadas sozinhas;
+      - Exposure base -30% e **Potent Exposure** com 30% de efeito (redução de resistência de 24% para **39%**; ele já investe em exposure no 2º weapon set);
+      - Controlled Destruction 30% (obrigatório sem crítico);
+      - **Firestorm** com ~20% mais dano base, e a infusão de fogo passou de 100% increased para **100% more** (botão de boss no começo);
+      - runas "gain as extra" de 12% para **18%**; Rune of the Sky de 5% para **7% de todos os elementos**;
+      - suporte novo **Abundant Remnants II**.
+    - Armas: o nível de gema caiu e virou prefixo; os prefixos de dano talvez virem "more" (o texto é ambíguo). O lado bom: magia mais barata de mana (só nível de gema aumenta o custo). O guia de craft de cajado sai depois dos sufixos novos; hoje o melhor sufixo é cast speed.
+    - O guia escrito no Mobalytics sai "em breve" (o link está na descrição do vídeo).
 - **Notas da 1.0 VAZADAS (7/12, Tencent/China, traduzidas em https://poe2db.tw/us/Version_1.0.0; nomes novos podem mudar, conferir com as oficiais):**
   - Blood Mage: **Gore Spike removido**; Sunder the Flesh não aparece (deve continuar). Novos: Blood Dominion (Domination: amaldiçoa área, inimigos viram aliados ao morrer), Blood Barbs → Exsanguinate, Tide of Blood (exige Vitality Siphon) → Blood Vessel. Stormweaver **sem mudanças** na lista.
   - Crítico sai da árvore (com exceções); nós de máximo de cargas removidos; Supercritical 75% (era 100%); **Pitiless/Pinpoint Critical não dropam mais**. Elemental Penetration substitui as 3 penetrações. Controlled Destruction 30% (era 25%). Empowered Spark I → Charged Spark (ao gerar Power Charge, as próximas 3 magias disparam Charged Spark); II → Arctic Spark.
