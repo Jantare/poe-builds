@@ -126,6 +126,14 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
   - **Charms:** máximo de 6 slots; cinto +1–2; **Rune of Liberation** na arma dá +1. A Legacy of Elevore perdeu o +1 slot. Pragmatism (peito) dá +1–3 slots, mas desliga os charms em troca dos bônus Wildwood. O Golden Charm não é citado.
   - **Ailments:** Poison **4s** (o vazado dizia 3s); Bleed com 30% de magnitude e 8s em monstro; Ignite 5s.
   - **Duelist, Shadow e ascendências novas:** só as listas de skills (Duelist: Cyclone, Engage, Eviscerate, Skewer, Worldcutter e outras; Shadow: Shroud, Weaver's Trap, Nightmare, Viper's Bite e outras). **Nenhum nó de Knight, Master at Arms, Assassin ou Infiltrator nas notas.**
+  - **Shadow nas notas oficiais:**
+    - Skills: Blade of Night, Blade Vortex, Cloak of Darkness, as armadilhas Cluster, Concussive, Electrocution, Fire, Freezing, Null, Poison e Weaver's Trap, Contingency Plan, Detonate, Duplicity, Eclipse, Ethereal Knives, Grim Bargain, Jagged Edge, Nightmare, Pestilent Volley, Scrap Collector, Shadow Assault, Shadow Extraction, Shroud, Viper's Bite, Viper Strike, Whirling Blades e Whispers of the Damned.
+    - Keystone **Embrace the Night**: sem Spirit, Nightguard 100 +10 por nível, o dano sai primeiro do Nightguard e a reserva dura 5s.
+    - **Hazards (armadilhas) mexidos**: só disparam armados, a duração só corre armada e não resetam ao rearmar. Rearm I virou Tier 1 (25% surpassing) e Rearm II 35%.
+    - Suportes novos: Multitrap, Planned Fuse, Conceal, Beguiling, Resilient e Volatile Shades, Sharpened Blades, Blade Eruption, Impaling Blade I–III, Galvanising Blades, Gouge, Excision, Skitterbots.
+    - **Poison 4s + Necrotic Poison** (não conta no limite de venenos); chance de poison e bleed **saiu da árvore**; Impale com no máximo 20 e explosão em alvo envenenado.
+    - **Pounce nerfado** (0,35s de tempo de ataque adicional, uso mínimo de 0,5s); o Shroud não é citado.
+    - Unique **Deathblow** agora dá **Reaper's Touch** (a mecânica que vazou do Assassin), o que reforça o vazamento. Gloomform cria Shades ao rolar.
   - **Endgame e ligas:**
     - Árvore do Atlas refeita com **75 pontos**, vindos de mapas com ícone da fortaleza e de quests.
     - Pinnacle de mecânica dá 3 pontos (confirmado).
