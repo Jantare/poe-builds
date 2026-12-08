@@ -142,6 +142,13 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
     - O Corrupted Precursor Beacon garante "of Unmaking".
     - Headhunter nerfado (confirmado). Interlúdios removidos.
     - O set dos desafios se chama Lordsworn.
+- **Live do AP de 7/12 (antes das notas oficiais; transcrição colada pelo usuário):**
+  - Campanha com Ember Fusillade + Orb of Storms, que é melhor no dia 1; ele vai fazer um guia de leveling alternativo. No endgame voltou para a **Spark**: mesmo num 4-link "feels a million times better", não precisa mirar, congela, e o Fusillade é glass cannon. Conclusão dele: "spark's better".
+  - Árvore genérica de magia elemental serve para qualquer skill (Spark, Arc, Fusillade). Elemental Equilibrium converte a infusão de raio em frio, e com ela a Spark solta a nova de frio. Arc é viável, mas é preciso mirar (melhor no controle).
+  - Gatilho: ele preferia **Cast on Elemental Ailment com o Adonia's Ego** (varinha única, nível 65: o buff Pinnacle of Power faz todo dano elemental aplicar todos os ailments) a CoC no começo. A alternativa é CoC com as luvas **Maligaro's Virtuosity** (anulam a penalidade de dano crítico de suportes como o Pinpoint Critical). O spell disparado seria o Comet.
+  - Ritual é difícil antes do CI e dá uniques aleatórios. Para começar ele recomenda **Expedition** (escolhe a recompensa: gemas, suportes, jeweler's).
+  - Não vai de Shadow ("todo mundo vai"). Achou a Infernalist interessante, mas teme o Dark Magus morrer. Disse que com o nerf vai ter menos gente de Sorc, então os itens ficam mais baratos.
+- **E as notas oficiais pegaram exatamente isso** (live de 8/12 "RIP Adonia's Ego"): o Pinnacle of Power perdeu os +5s por Power Charge consumida (agora 12s fixos) e o **Pinpoint Critical não pode mais ser obtido**, o que enfraquece a rota Maligaro. Somam-se o nerf da Spark (1s por alvo) e o do CoC. Esperar a conclusão do AP.
 - **Notas da 1.0 VAZADAS (7/12, Tencent/China, traduzidas em https://poe2db.tw/us/Version_1.0.0; nomes novos podem mudar, conferir com as oficiais):**
   - Blood Mage: **Gore Spike removido**; Sunder the Flesh não aparece (deve continuar). Novos: Blood Dominion (Domination: amaldiçoa área, inimigos viram aliados ao morrer), Blood Barbs → Exsanguinate, Tide of Blood (exige Vitality Siphon) → Blood Vessel. Stormweaver **sem mudanças** na lista.
   - Crítico sai da árvore (com exceções); nós de máximo de cargas removidos; Supercritical 75% (era 100%); **Pitiless/Pinpoint Critical não dropam mais**. Elemental Penetration substitui as 3 penetrações. Controlled Destruction 30% (era 25%). Empowered Spark I → Charged Spark (ao gerar Power Charge, as próximas 3 magias disparam Charged Spark); II → Arctic Spark.
