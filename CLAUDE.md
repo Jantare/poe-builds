@@ -150,6 +150,20 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
   - Não vai de Shadow ("todo mundo vai"). Achou a Infernalist interessante, mas teme o Dark Magus morrer. Disse que com o nerf vai ter menos gente de Sorc, então os itens ficam mais baratos.
 - **E as notas oficiais pegaram exatamente isso** (live de 8/12 "RIP Adonia's Ego"): o Pinnacle of Power perdeu os +5s por Power Charge consumida (agora 12s fixos) e o **Pinpoint Critical não pode mais ser obtido**, o que enfraquece a rota Maligaro. Somam-se o nerf da Spark (1s por alvo) e o do CoC. Esperar a conclusão do AP.
   - A lista de nerfs e buffs que o AP montou na live de 8/12 (print): Adonia's Ego; nós de máximo de cargas removidos (sobra só +1 nos notables que davam +2, então fica mais difícil juntar Power Charges); "Spark +3 projéteis (era +4)" é **só a qualidade Gemling** e não afeta; Spark 1s por alvo; Pinpoint Critical; energia do CoC agora limitada a 100% do limite de ailment, no máximo o Monster Power do alvo por hit. Buffs: Comet, infusions coletadas sozinhas, Exposure.
+- **VEREDITO DO AP (live de 8/12, já com as notas oficiais): "We're going Stormweaver 100%", com Spark + Comet via Cast on Elemental Ailment (CoEA). Plano A mantido nesse formato.**
+  - A build é, nas palavras dele, "mais uma build de Comet que de Spark": a Spark (com o Orb of Storms) aplica os ailments, e o **CoEA dispara o Comet**. **Sem crítico** no orçamento baixo e médio (Controlled Destruction); CoC "ficou bem pior" no teste dele.
+  - Peças-chave:
+    - **anel Call of the Brotherhood** (unique comum: chance orb ou Ritual), que converte o dano de raio da Spark e do Orb em frio, então tudo congela;
+    - nó da Stormweaver **"todo dano pode dar shock"** (Shaper of Storms), que soma shock ao freeze. É isso que faz a Stormweaver ser a única ascendência que fecha a conta;
+    - "gain as extra fire" no cajado ou no Heart, para também dar ignite.
+    - Custa quase nada. Alternativa: Ice Nova no lugar da Spark (não precisa do anel), na mesma árvore genérica.
+  - Leveling: **Ember Fusillade + Orb of Storms** na campanha e Spark a partir dos mapas (o 5-link vai na Spark). Ice Nova também serve para upar.
+  - Nerf de 1s da Spark: "exagerado", pega a Spark pura em arena pequena; o dano em boss vem do Comet. **Comet foi buffado** e continua o melhor spell para o gatilho. **Firestorm buffado** pode ser um botão de nuke (troca o Arcane Surge da ascendência); ele tende a ficar com o Arcane Surge. Shaper of Winter é ruim.
+  - **Arc: correção.** Perdeu o multiplicador "more", então o ganho de dano base dá praticamente empate (~1%). Ele não gosta de Arc no teclado (é preciso mirar).
+  - Luvas Maligaro: sem o Pinpoint Critical deixaram de ser prioridade. Usar luva defensiva; +2 de projétil é opcional.
+  - Mapa: evitar o mod "monsters have increased Elemental Ailment Threshold" (diminui os Comets).
+  - Endgame: Ritual fica bom **depois do CI**; antes disso, ir para Expedition para escolher recompensa. Abyss: mapas com quant para dropar Omens.
+  - Infernalist descartada. O guia sai no Mobalytics em 9 ou 10/12, junto com um vídeo. Vai fazer um guia novo de craft de varinha.
 - **Notas da 1.0 VAZADAS (7/12, Tencent/China, traduzidas em https://poe2db.tw/us/Version_1.0.0; nomes novos podem mudar, conferir com as oficiais):**
   - Blood Mage: **Gore Spike removido**; Sunder the Flesh não aparece (deve continuar). Novos: Blood Dominion (Domination: amaldiçoa área, inimigos viram aliados ao morrer), Blood Barbs → Exsanguinate, Tide of Blood (exige Vitality Siphon) → Blood Vessel. Stormweaver **sem mudanças** na lista.
   - Crítico sai da árvore (com exceções); nós de máximo de cargas removidos; Supercritical 75% (era 100%); **Pitiless/Pinpoint Critical não dropam mais**. Elemental Penetration substitui as 3 penetrações. Controlled Destruction 30% (era 25%). Empowered Spark I → Charged Spark (ao gerar Power Charge, as próximas 3 magias disparam Charged Spark); II → Arctic Spark.
@@ -170,6 +184,6 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
 ## Pendências
 - PoE 1: escolher a build nova e, se for Static Strike/Tendrils, montar a página a partir do pobb.in do guia; atualizar `NINJA` em `tools/updates_330.py` de tempos em tempos; refazer os filtros quando o NeverSink atualizar os tiers.
 - PoE 2: **notas oficiais saíram (7/12)**. Atualizar a página `poe2/` com o plano final. Nerfs de Spark/CoC/gem level pedem revisar o plano A. Os nós das ascendências novas e os números dos sufixos novos de armas de caster ainda faltam.
-- PoE 2 (8/12): **usuário achou a Spark "estranha" com os nerfs e vai esperar o AP (AnimePrincess) mostrar o que joga na 1.0** antes de fechar o Plano A. Seguros: Arc Stormweaver (Arc buffado, mesmos itens) ou Knight Cyclone. No lançamento: ver o que o AP escolheu e os casters no poe.ninja.
+- PoE 2 (8/12): o AP confirmou **Spark Comet CoEA Stormweaver** (ver "Veredito do AP"). Falta pegar o guia dele no Mobalytics (bloqueado na nuvem, pedir print ou PoB ao usuário) quando sair em 9 ou 10/12 e montar a página `poe2/`. Arc não é seguro (o buff foi ~0).
 - PoE 2: **estudar charms depois do lançamento** (usuário acha "uma puta mudança"). Vazado: máximo 6 slots (era 3); cinto +1–2 (era +1–3); Liberation Rune (ex-Acrobatics) na arma dá +1 slot; o usuário diz que a campanha dá 2. Ver de onde vem o 6º, se 2 Golden Charms (rarity, caro) somam ou só renovam, e o preço no poe.ninja quando a liga abrir. Plano: farmar sem Golden Charm no começo.
 - Path of Building ainda sem a árvore 3.30 (última 2.67.2): quando sair, gerar o site com a árvore nova.
