@@ -162,5 +162,6 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
 ## Pendências
 - PoE 1: escolher a build nova e, se for Static Strike/Tendrils, montar a página a partir do pobb.in do guia; atualizar `NINJA` em `tools/updates_330.py` de tempos em tempos; refazer os filtros quando o NeverSink atualizar os tiers.
 - PoE 2: **notas oficiais saíram (7/12)**. Atualizar a página `poe2/` com o plano final. Nerfs de Spark/CoC/gem level pedem revisar o plano A. Os nós das ascendências novas e os números dos sufixos novos de armas de caster ainda faltam.
+- PoE 2 (8/12): **usuário achou a Spark "estranha" com os nerfs e vai esperar o AP (AnimePrincess) mostrar o que joga na 1.0** antes de fechar o Plano A. Seguros: Arc Stormweaver (Arc buffado, mesmos itens) ou Knight Cyclone. No lançamento: ver o que o AP escolheu e os casters no poe.ninja.
 - PoE 2: **estudar charms depois do lançamento** (usuário acha "uma puta mudança"). Vazado: máximo 6 slots (era 3); cinto +1–2 (era +1–3); Liberation Rune (ex-Acrobatics) na arma dá +1 slot; o usuário diz que a campanha dá 2. Ver de onde vem o 6º, se 2 Golden Charms (rarity, caro) somam ou só renovam, e o preço no poe.ninja quando a liga abrir. Plano: farmar sem Golden Charm no começo.
 - Path of Building ainda sem a árvore 3.30 (última 2.67.2): quando sair, gerar o site com a árvore nova.
