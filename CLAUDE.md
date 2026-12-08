@@ -43,7 +43,7 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
 - **Filtros** (fora do repo, no PC dele): `3.30_LeagueStart_Jantare`, `3.30_Fase2_Amarelos_Jantare`, `3.30_Fase3_Vermelhos_Jantare` — NeverSink 8.21.0a (3-Strict Cobalt) + personalizações do filtro antigo "3.29_marcaosoaresoficial". Para atualizar: aplicar as diferenças (liga/desliga, Show/Hide, estilo) entre o NeverSink 8.20.0b original e o filtro antigo sobre o NeverSink novo.
 
 ## PoE 2 (rumo à 1.0, 11/12/2026) — página `poe2/`
-- Notas da 1.0 **adiadas: a GGG mira 7/12 (horário do Pacífico)**. Tudo marcado "conferir" depende delas.
+- **Notas OFICIAIS da 1.0 saíram em 7/12 às 22h de Brasília** (pathofexile2.com/community/post/683; o fórum e esse site dão 403 na nuvem, o usuário colou o texto). Lançamento: 11/12 às 16h de Brasília. Resumo na seção "Notas OFICIAIS" abaixo.
 - Vídeo de classes da 1.0 do "P" (17 mil horas, colado em 5/12): o início de liga dele seria **Spark com Cast on Critical/Ailment, Orb of Storms e ES/CI numa Sorceress ou Witch**, exatamente o nosso Plano A. A Stormweaver é a escolha natural para elemental; a Disciple of Varashta é starter forte e barata (jinns); a Blood Mage também roda Spark crítico. No Knight: guard pelo block e Liberator's Chariot. No Infiltrator: totem que detona hazards.
 - **Plano A: Spark Stormweaver** (Sorceress) — Spark desde a primeira área; endgame crítico + **Cast on Critical com Comet**, depois CI. Referência: guia da animeprincess (0.5.5). Ascendência: Constant Gale → Strike Twice → Shaper of Storms → Storm's Recollection. Risco: crítico sai da árvore na 1.0 (vem do equipamento).
 - **Live do AP de 5/12** ("PoE 2 1.0 Prep | Spark League Start Practice + Campaign Secrets"; o print mostra o vídeo como watch?v=2anUdvQaV9E, conferir). É treino na 0.5.5, já nos interlúdios. No fim da campanha:
@@ -96,6 +96,44 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
     - Vídeos novos da GGG: hotswap controle/mouse, pausa ativa e couch co-op com duas contas.
     - Assassin e Master-at-Arms seguiam sem showcase em 6/12.
   - Ligas de 4 em 4 meses em 2027 (abril, agosto e dezembro). O lançamento deve ser 11/12 às 16h de Brasília (19:00 UTC, segundo a Microsoft Store).
+- **Notas OFICIAIS (8/12): o que importa e o que difere do vazado:**
+  - **Nerfs novos para o Plano A** (não estavam no vazado):
+    - **Spark**: projéteis do mesmo cast só acertam o mesmo alvo a cada 1s (era 0,66s), ou seja, menos dano em boss.
+    - **Cast on Critical**: tiraram um multiplicador escondido que dava energia demais.
+    - **Arma de caster**: +nível de gema no cajado vai até +4 em todas (era +6) e +5 por tipo (era +7); varinha +3/+4 (era +4/+5); foco +1. Esses mods viraram **prefixo**. Os prefixos de spell damage e de dano por elemento viram "more damage", com valores menores (ainda não fechados), e virão sufixos novos.
+    - **Critical Weakness** acumula até 10 (era 20).
+    - **Orb of Storms** virou gema Tier 5 (era Tier 3): chega mais tarde na campanha.
+  - **Buffs que o vazado não tinha:**
+    - Infusions do Orb of Storms, Frost Bomb e Living Bomb são coletadas automaticamente a qualquer distância (bom para o combo Ember Fusillade).
+    - Exposure -30% (era -20%).
+    - Arc com mais dano (31–585 no nível 20, era 20–386).
+    - Arcane Surge dura 8s; o suporte Arcane Surge ativa com 40% da mana gasta.
+    - Elemental Weakness dura mais.
+    - Chain não penaliza o primeiro hit.
+    - Mysticism refeito: 15% more spell damage com ES cheio.
+    - Find Weakness (ex-Ambush) aplica 5 Critical Weakness em inimigo com vida cheia.
+    - Comet agora tem 2,4s de conjuração base (escala com cast speed; antes 1s + 1s fixo).
+    - Idle Hands refeito: bonecos lançam as suas magias.
+    - Midnight Braid dá Arcane Surge ao usar flask de mana.
+    - Qualidade máxima de item 50%.
+  - **Confirmado:**
+    - Controlled Destruction 30%, Elemental Penetration, Charged Sparks (o II se chama **Polar Sparks**), Innervate, Supercritical 75%.
+    - Pinpoint Critical e Inexorable Critical I/II não dropam mais.
+    - Runas (a Tempest se chama **Storm Rune**), amuleto e anel, cast speed menor.
+    - Crítico em luva; Seed of Cataclysm 25–40%; "of Unmaking" 35–40%.
+    - Ember Fusillade com Gemling: **25%** less damage (o vazado dizia 20%).
+  - **Blood Mage:** Gore Spike removido; **Dominion of Blood** (skill Dominate); Blood Barbs → Exsanguinate; **Sanguine Tides** (exige Vitality Siphon) → **Blood Reservoir**. Sunder the Flesh não é citado. **Stormweaver sem mudança.** Invoker buffado (15% de extra frio/raio).
+  - **Charms:** máximo de 6 slots; cinto +1–2; **Rune of Liberation** na arma dá +1. A Legacy of Elevore perdeu o +1 slot. Pragmatism (peito) dá +1–3 slots, mas desliga os charms em troca dos bônus Wildwood. O Golden Charm não é citado.
+  - **Ailments:** Poison **4s** (o vazado dizia 3s); Bleed com 30% de magnitude e 8s em monstro; Ignite 5s.
+  - **Duelist, Shadow e ascendências novas:** só as listas de skills (Duelist: Cyclone, Engage, Eviscerate, Skewer, Worldcutter e outras; Shadow: Shroud, Weaver's Trap, Nightmare, Viper's Bite e outras). **Nenhum nó de Knight, Master at Arms, Assassin ou Infiltrator nas notas.**
+  - **Endgame e ligas:**
+    - Árvore do Atlas refeita com **75 pontos**, vindos de mapas com ícone da fortaleza e de quests.
+    - Pinnacle de mecânica dá 3 pontos (confirmado).
+    - Ritual: saem as **Omens of Chaotic Rarity, Quantity, Monsters e Effectiveness**.
+    - Essence of the Breach dá +20% de qualidade máxima como mod fractured.
+    - O Corrupted Precursor Beacon garante "of Unmaking".
+    - Headhunter nerfado (confirmado). Interlúdios removidos.
+    - O set dos desafios se chama Lordsworn.
 - **Notas da 1.0 VAZADAS (7/12, Tencent/China, traduzidas em https://poe2db.tw/us/Version_1.0.0; nomes novos podem mudar, conferir com as oficiais):**
   - Blood Mage: **Gore Spike removido**; Sunder the Flesh não aparece (deve continuar). Novos: Blood Dominion (Domination: amaldiçoa área, inimigos viram aliados ao morrer), Blood Barbs → Exsanguinate, Tide of Blood (exige Vitality Siphon) → Blood Vessel. Stormweaver **sem mudanças** na lista.
   - Crítico sai da árvore (com exceções); nós de máximo de cargas removidos; Supercritical 75% (era 100%); **Pitiless/Pinpoint Critical não dropam mais**. Elemental Penetration substitui as 3 penetrações. Controlled Destruction 30% (era 25%). Empowered Spark I → Charged Spark (ao gerar Power Charge, as próximas 3 magias disparam Charged Spark); II → Arctic Spark.
@@ -115,6 +153,6 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
 
 ## Pendências
 - PoE 1: escolher a build nova e, se for Static Strike/Tendrils, montar a página a partir do pobb.in do guia; atualizar `NINJA` em `tools/updates_330.py` de tempos em tempos; refazer os filtros quando o NeverSink atualizar os tiers.
-- PoE 2: quando saírem as notas da 1.0, revisar tudo que está "conferir" na página `poe2/` e o plano Spark.
+- PoE 2: **notas oficiais saíram (7/12)**. Atualizar a página `poe2/` com o plano final. Nerfs de Spark/CoC/gem level pedem revisar o plano A. Os nós das ascendências novas e os números dos sufixos novos de armas de caster ainda faltam.
 - PoE 2: **estudar charms depois do lançamento** (usuário acha "uma puta mudança"). Vazado: máximo 6 slots (era 3); cinto +1–2 (era +1–3); Liberation Rune (ex-Acrobatics) na arma dá +1 slot; o usuário diz que a campanha dá 2. Ver de onde vem o 6º, se 2 Golden Charms (rarity, caro) somam ou só renovam, e o preço no poe.ninja quando a liga abrir. Plano: farmar sem Golden Charm no começo.
 - Path of Building ainda sem a árvore 3.30 (última 2.67.2): quando sair, gerar o site com a árvore nova.
