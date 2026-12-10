@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """
-Baú do PoE Builds: mostra quanto vale o seu baú do Path of Exile 1 em Chaos e Divine, aba por aba.
+Baú do PoE Builds: mostra quanto vale o seu baú do Path of Exile 1 (Chaos e Divine) ou do Path of Exile 2 (Exalted e Divine), aba por aba.
+  No PoE 2 as ligas aparecem como "PoE 2 · Nome da liga".
 
 - Abre um app no seu navegador (http://127.0.0.1:7373), só acessível do seu próprio computador.
 - O POESESSID (cookie de login do site da GGG) fica só nesta máquina e só é enviado ao pathofexile.com.
@@ -27,12 +28,30 @@ CACHE = os.path.join(HERE, '.cache')
 SNAPS = os.path.join(HERE, 'snapshots')
 UA = 'poe-builds-bau/1.0 (+https://github.com/Jantare/poe-builds)'
 NINJA = 'https://poe.ninja/poe1/api/economy'
+NINJA2 = 'https://poe.ninja/poe2/api/economy'
+P2 = 'PoE 2 · '  # prefixo das ligas do PoE 2 na lista (ex.: "PoE 2 · Standard")
+
+
+def is_poe2(league):
+    return (league or '').startswith(P2)
+
+
+def real_league(league):
+    """Nome da liga como a GGG e o poe.ninja conhecem (sem o prefixo do PoE 2)."""
+    return league[len(P2):] if is_poe2(league) else league
+
+
+def unit_of(league):
+    return 'ex' if is_poe2(league) else 'c'
 GGG = 'https://www.pathofexile.com/character-window/get-stash-items'
 SITE = 'https://jantare.github.io/poe-builds/bau/'
 
 EXCHANGE_TYPES = ['Currency', 'Fragment', 'Omen', 'DivinationCard', 'Essence', 'Fossil', 'Resonator', 'Oil',
                   'DeliriumOrb', 'Astrolabe', 'Artifact', 'Tattoo', 'Runegraft', 'AllflameEmber', 'Ducat',
                   'EnshroudingCrystal', 'DjinnCoin', 'Thread', 'SoulCore']
+EXCHANGE_TYPES2 = ['Currency', 'Fragments', 'Runes', 'Essences', 'SoulCores', 'Expedition', 'Ritual', 'Breach', 'Delirium',
+                   'UncutGems', 'Abyss', 'LineageSupportGems', 'Idols', 'Verisium']
+ITEM_TYPES2 = ['UniqueWeapons', 'UniqueArmours', 'UniqueAccessories', 'UniqueJewels', 'UniqueFlasks', 'UniqueCharms', 'UniqueTablets']
 ITEM_TYPES = ['UniqueWeapon', 'UniqueArmour', 'UniqueAccessory', 'UniqueFlask', 'UniqueJewel', 'UniqueTincture',
               'UniqueRelic', 'SkillGem', 'ImbuedGem', 'ClusterJewel', 'Map', 'BlightedMap', 'UniqueMap', 'ValdoMap',
               'Invitation', 'Memory', 'IncursionTemple', 'Incubator', 'Vial', 'Wombgift', 'ForbiddenJewel', 'ScryingOrb',
@@ -46,7 +65,13 @@ CATEGORY = {  # nome mostrado no site
     'UniqueJewel': 'Uniques', 'UniqueTincture': 'Uniques', 'UniqueRelic': 'Uniques', 'SkillGem': 'Gemas', 'ImbuedGem': 'Gemas',
     'ClusterJewel': 'Jewels', 'Map': 'Mapas', 'BlightedMap': 'Mapas', 'UniqueMap': 'Mapas', 'ValdoMap': 'Mapas',
     'Invitation': 'Fragmentos', 'Memory': 'Atlas', 'IncursionTemple': 'Mapas', 'Incubator': 'Outros', 'Vial': 'Outros',
-    'Wombgift': 'Outros', 'ForbiddenJewel': 'Jewels', 'ScryingOrb': 'Outros', 'Viscera': 'Wickerman'}
+    'Wombgift': 'Outros', 'ForbiddenJewel': 'Jewels', 'ScryingOrb': 'Outros', 'Viscera': 'Wickerman',
+    # PoE 2
+    'Fragments': 'Fragmentos', 'Runes': 'Runas', 'Essences': 'Essências', 'SoulCores': 'Soul Cores', 'Ritual': 'Ritual',
+    'Breach': 'Breach', 'Delirium': 'Delirium', 'UncutGems': 'Gemas', 'Abyss': 'Abyss', 'LineageSupportGems': 'Gemas',
+    'Idols': 'Idols', 'Verisium': 'Verisium', 'UniqueWeapons': 'Uniques', 'UniqueArmours': 'Uniques',
+    'UniqueAccessories': 'Uniques', 'UniqueJewels': 'Uniques', 'UniqueFlasks': 'Uniques', 'UniqueCharms': 'Uniques',
+    'UniqueTablets': 'Uniques'}
 
 
 class BauError(Exception):
@@ -132,10 +157,10 @@ def progress(i, n, label):
         print()
 
 
-def fmt_val(c, divine):
+def fmt_val(c, divine, unit='c'):
     if divine and c >= divine:
         return f'{c / divine:,.1f}d'.replace(',', 'X').replace('.', ',').replace('X', '.')
-    return f'{c:,.0f}c'.replace(',', '.')
+    return f'{c:,.0f}{unit}'.replace(',', '.')
 
 
 def http_json(url, headers=None, cache_name=None, max_age=900):
@@ -160,10 +185,14 @@ def http_json(url, headers=None, cache_name=None, max_age=900):
                 warn(f'Limite de requisições da GGG. Esperando {wait}s...')
                 time.sleep(wait + 1)
                 continue
+            if e.code in (401, 403) and 'realm=poe2' in url:
+                raise BauError('A GGG negou a leitura do baú do PoE 2. Se o POESESSID e a conta estão certos, a GGG ainda não libera o baú do PoE 2 por este acesso (a documentação oficial diz que é só PoE 1). O verificador de preço (Ctrl+C) funciona no PoE 2 mesmo assim.')
             if e.code in (401, 403):
                 raise BauError('Acesso negado pela GGG. Confira o POESESSID (pode ter expirado se você saiu da conta) e o nome da conta com o número, exatamente como no site (ex.: Hygopenido#4999).')
             if cache_name:  # preço: categoria que não existe nesta liga (ex.: Threads antes da 3.30)
                 return None
+            if e.code == 404 and 'realm=poe2' in url:
+                raise BauError('A GGG não achou o baú do PoE 2 dessa conta ou liga. Confira a conta e a liga; se estiver tudo certo, a GGG ainda não libera o baú do PoE 2 por este acesso. O verificador de preço (Ctrl+C) funciona no PoE 2 mesmo assim.')
             if e.code == 404:
                 raise BauError('A GGG não achou essa conta ou liga. Confira o nome da conta com o número e a liga.')
             raise BauError(f'A GGG respondeu com erro {e.code}. Tente de novo em alguns minutos.')
@@ -325,7 +354,8 @@ def session(cfg):
 
 
 def stash_request(cfg, tab_index, tabs_flag):
-    q = urllib.parse.urlencode({'accountName': cfg['account'], 'realm': 'pc', 'league': cfg['league'],
+    q = urllib.parse.urlencode({'accountName': cfg['account'], 'realm': 'poe2' if is_poe2(cfg['league']) else 'pc',
+                                'league': real_league(cfg['league']),
                                 'tabs': tabs_flag, 'tabIndex': tab_index})
     return http_json(f'{GGG}?{q}', headers={'Cookie': 'POESESSID=' + session(cfg)})
 
@@ -340,7 +370,7 @@ def norm(s):
     return re.sub(r'\s+', ' ', (s or '').strip().lower())
 
 
-APP_VERSION = '2026.11.16'
+APP_VERSION = '2026.12.10'
 CURRENT_LEAGUES = ['Covens', 'Hardcore Covens']  # liga da vez: aparece mesmo se a GGG e o poe.ninja falharem
 
 
@@ -365,11 +395,65 @@ def list_leagues():
     for lg in ('Standard', 'Hardcore'):
         if lg not in out:
             out.append(lg)
-    return out
+    return out + list_leagues_poe2()
+
+
+def list_leagues_poe2():
+    """Ligas do PoE 2 pelo poe.ninja, com o prefixo "PoE 2 · " (a liga nova aparece lá assim que abre)."""
+    ids = []
+    try:
+        st = http_json('https://poe.ninja/poe2/api/data/index-state', cache_name='leagues_poe2', max_age=900) or {}
+        ids = [l['name'] for l in st.get('economyLeagues', []) if not l.get('isPrivate')]
+    except Exception:
+        pass
+    ids = [i for i in ids if i not in ('Standard', 'Hardcore')] + ['Standard', 'Hardcore']
+    return [P2 + i for i in ids]
+
+
+def load_prices_poe2(league):
+    """PoE 2: o poe.ninja dá os preços em Divine; aqui viram Exalted (a moeda do dia a dia no PoE 2)."""
+    prices = {'exchange': {}, 'items': {}, 'icons': {}, 'divine': None, 'unit': 'ex', 'poe2': True}
+    lg_name = real_league(league)
+    lg = 'poe2_' + re.sub(r'\W', '_', lg_name)
+    ex_per_div = None
+    raw = []
+    for t in EXCHANGE_TYPES2:
+        d = http_json(f'{NINJA2}/exchange/current/overview?' + urllib.parse.urlencode({'league': lg_name, 'type': t}), cache_name=f'ex_{lg}_{t}')
+        if not d or 'lines' not in d:
+            continue
+        rate = (d.get('core') or {}).get('rates', {}).get('exalted')
+        if rate and (d.get('core') or {}).get('primary') == 'divine' and not ex_per_div:
+            ex_per_div = rate
+        raw.append((t, d))
+    ex_per_div = ex_per_div or 400
+    prices['divine'] = ex_per_div
+    for t, d in raw:
+        names = {it['id']: it for it in d.get('items', [])}
+        for ln in d['lines']:
+            it = names.get(ln['id'])
+            if not it or ln.get('primaryValue') is None:
+                continue
+            prices['exchange'][norm(it['name'])] = (ln['primaryValue'] * ex_per_div, t)
+            if it.get('image'):
+                prices['icons'][norm(it['name'])] = 'https://web.poecdn.com' + it['image']
+    prices['exchange'].setdefault('divine orb', (ex_per_div, 'Currency'))
+    prices['exchange']['exalted orb'] = (1.0, 'Currency')
+    for t in ITEM_TYPES2:
+        d = http_json(f'{NINJA2}/stash/current/item/overview?' + urllib.parse.urlencode({'league': lg_name, 'type': t}), cache_name=f'it_{lg}_{t}')
+        if not d or 'lines' not in d:
+            continue
+        for ln in d['lines']:
+            if (ln.get('listingCount') or 0) < 3 or ln.get('primaryValue') is None:  # poucos anúncios: preço de isca
+                continue
+            ln = dict(ln, _type=t, chaosValue=ln['primaryValue'] * ex_per_div)
+            prices['items'].setdefault(norm(ln['name']), []).append(ln)
+    return prices
 
 
 def load_prices(league):
-    prices = {'exchange': {}, 'items': {}, 'icons': {}, 'divine': None}
+    if is_poe2(league):
+        return load_prices_poe2(league)
+    prices = {'exchange': {}, 'items': {}, 'icons': {}, 'divine': None, 'unit': 'c'}
     lg = re.sub(r'\W', '_', league)
     for t in EXCHANGE_TYPES:
         d = http_json(f'{NINJA}/exchange/current/overview?' + urllib.parse.urlencode({'league': league, 'type': t}), cache_name=f'ex_{lg}_{t}')
@@ -508,6 +592,7 @@ def build_snapshot(cfg, tabs, items_by_tab, P):
     total = sum(i['total'] for i in out_items)
     return {'app': 'poe-builds-bau', 'version': 1, 'time': datetime.now().isoformat(timespec='seconds'),
             'account': cfg.get('account', ''), 'league': cfg.get('league', ''), 'divine': round(P['divine'], 2),
+            'unit': P.get('unit', 'c'), 'game': 'poe2' if P.get('poe2') else 'poe1',
             'total': round(total, 2), 'tabs': out_tabs, 'items': out_items}
 
 
@@ -526,7 +611,7 @@ def save_snapshot(snap):
     cats = {}
     for i in snap['items']:
         cats[i['cat']] = round(cats.get(i['cat'], 0) + i['total'], 2)
-    hist.append({'time': snap['time'], 'total': snap['total'], 'divine': snap['divine'], 'cats': cats})
+    hist.append({'time': snap['time'], 'total': snap['total'], 'divine': snap['divine'], 'cats': cats, 'league': snap['league']})
     with open(hist_path, 'w', encoding='utf-8') as f:
         json.dump(hist, f)
     return path
@@ -554,7 +639,7 @@ def demo():
 
 
 def summary(snap, path):
-    dv = snap['divine']
+    dv, u = snap['divine'], snap.get('unit', 'c')
     tabs = {t['i']: t for t in snap['tabs']}
     by_tab = {}
     for it in snap['items']:
@@ -564,21 +649,21 @@ def summary(snap, path):
     for i, v in sorted(by_tab.items(), key=lambda kv: -kv[1]):
         t = tabs.get(i, {})
         bar = BLUE('▇' * max(1, int(18 * v / top))) if v else GRAY('·')
-        print(f"   {swatch(t.get('color'))} {t.get('name', i)[:22]:<22} {fmt_val(v, dv):>10}  {bar}")
+        print(f"   {swatch(t.get('color'))} {t.get('name', i)[:22]:<22} {fmt_val(v, dv, u):>10}  {bar}")
     best = sorted(snap['items'], key=lambda x: -x['total'])[:5]
     if best and best[0]['total']:
         section('Mais valiosos')
         for it in best:
             if it['total']:
-                print(f"   {GOLD('◆')} {it['name'][:34]:<34} {GRAY('x' + str(it['qty'])):>8} {fmt_val(it['total'], dv):>10}")
+                print(f"   {GOLD('◆')} {it['name'][:34]:<34} {GRAY('x' + str(it['qty'])):>8} {fmt_val(it['total'], dv, u):>10}")
     unpriced = sum(1 for it in snap['items'] if not it['price'])
     total = snap['total']
     print()
     print(BLUE('  ┌' + '─' * 44 + '┐'))
     chaos_txt = f'{total:,.0f}'.replace(',', '.')
-    line = f"TOTAL  {fmt_val(total, dv)}  ·  {chaos_txt} chaos"
+    line = f"TOTAL  {fmt_val(total, dv, u)}  ·  {chaos_txt} {'exalted' if u == 'ex' else 'chaos'}"
     print(BLUE('  │ ') + GOLD(BOLD(line.ljust(43))) + BLUE('│'))
-    print(BLUE('  │ ') + GRAY(f'Divine a {dv:.0f}c · {len(snap["items"])} itens · {unpriced} sem preço'.ljust(43)) + BLUE('│'))
+    print(BLUE('  │ ') + GRAY(f'Divine a {dv:.0f}{u} · {len(snap["items"])} itens · {unpriced} sem preço'.ljust(43)) + BLUE('│'))
     print(BLUE('  └' + '─' * 44 + '┘'))
     good('Snapshot salvo: ' + GRAY(os.path.relpath(path, HERE)))
     info('No site, arraste ' + BOLD('snapshots/latest.json') + ' e ' + BOLD('history.json') + ': ' + CYAN(SITE))
@@ -600,7 +685,7 @@ def cli_main():
     info(f"Conta {BOLD(cfg['account'])} · Liga {BOLD(cfg['league'])}")
     info('Buscando preços no poe.ninja...')
     P = load_prices(cfg['league'])
-    good('Preços carregados · Divine = ' + GOLD(f"{P['divine']:.0f}c"))
+    good('Preços carregados · Divine = ' + GOLD(f"{P['divine']:.0f}{P.get('unit', 'c')}"))
     tabs = get_tabs(cfg)
     want = cfg.get('tabs_text', 'todas')
     if cfg.get('tabs'):

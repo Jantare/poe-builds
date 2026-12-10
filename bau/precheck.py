@@ -9,6 +9,7 @@ import json, re, sys, threading, time, urllib.parse, webbrowser
 
 FRAME = {'Normal': 0, 'Magic': 1, 'Rare': 2, 'Unique': 3, 'Gem': 4, 'Currency': 5, 'Divination Card': 6}
 SEP = re.compile(r'\n-{4,}\n?')
+P2 = 'PoE 2 · '  # mesmo prefixo do bau.py para as ligas do PoE 2
 
 
 def _num(s):
@@ -101,16 +102,20 @@ def trade_url(it, league):
             q['filters'] = {'misc_filters': {'filters': mf}}
     elif it['rarity'] != 'Magic':  # mágico: o nome tem os afixos, não dá para saber a base com certeza
         q['type'] = it['base']
-    return ('https://www.pathofexile.com/trade/search/' + urllib.parse.quote(league) + '?q='
+    if league.startswith(P2):
+        base = 'https://www.pathofexile.com/trade2/search/poe2/' + urllib.parse.quote(league[len(P2):])
+    else:
+        base = 'https://www.pathofexile.com/trade/search/' + urllib.parse.quote(league)
+    return (base + '?q='
             + urllib.parse.quote(json.dumps({'query': q}, separators=(',', ':'))))
 
 
-def fmt(c, divine):
+def fmt(c, divine, unit='c'):
     if c is None:
         return '—'
     if divine and c >= divine:
         return f'{c / divine:.2f} divine'.replace('.', ',')
-    return (f'{c:.1f}' if c < 10 else f'{c:.0f}').replace('.', ',') + ' chaos'
+    return (f'{c:.1f}' if c < 10 else f'{c:.0f}').replace('.', ',') + (' exalted' if unit == 'ex' else ' chaos')
 
 
 def evaluate(text, P, league, price_item):
@@ -129,14 +134,14 @@ def evaluate(text, P, league, price_item):
         out['note'] = 'Itens raros e mágicos não têm preço fixo. Use "Buscar no trade".'
         return out
     unit, cat = price_item(to_api_item(it), P)
-    d = P.get('divine')
+    d, u = P.get('divine'), P.get('unit', 'c')
     if not unit:
         out['note'] = 'Sem preço no poe.ninja para este item.'
         return out
     out['category'] = cat
-    out['lines'].append(('Preço', fmt(unit, d)))
+    out['lines'].append(('Preço', fmt(unit, d, u)))
     if it['stack'] > 1:
-        out['lines'].append((f"Pilha ({it['stack']})", fmt(unit * it['stack'], d)))
+        out['lines'].append((f"Pilha ({it['stack']})", fmt(unit * it['stack'], d, u)))
     if d and unit < d * 0.99:
         out['lines'].append(('Em divine', f'{unit / d:.3f}'.replace('.', ',')))
     return out

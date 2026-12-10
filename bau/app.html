@@ -215,7 +215,7 @@ th.cnum{text-align:right}
         <input type="search" id="q" placeholder="Buscar item" aria-label="Buscar item">
         <details class="filt"><summary>Filtros</summary><div class="pop">
           <label>Categoria<select id="fcat"><option value="">Todas</option></select></label>
-          <label>Valor mínimo (chaos)<input type="number" id="fmin" min="0" step="1" value="0"></label>
+          <label>Valor mínimo<input type="number" id="fmin" min="0" step="1" value="0"></label>
           <label class="ck"><input type="checkbox" id="fhide"> Esconder itens sem preço</label>
         </div></details>
         <span class="chip">Total selecionado: <b id="seltotal">0</b></span>
@@ -241,8 +241,9 @@ th.cnum{text-align:right}
   function fmt(c) {
     var d = S.cur ? S.cur.divine : 0;
     if (d && Math.abs(c) >= d) return (c / d).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) + 'd';
-    return (Math.abs(c) < 1 ? c.toLocaleString('pt-BR', { maximumSignificantDigits: 2 }) : Math.abs(c) < 10 ? c.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) : Math.round(c).toLocaleString('pt-BR')) + 'c';
+    return (Math.abs(c) < 1 ? c.toLocaleString('pt-BR', { maximumSignificantDigits: 2 }) : Math.abs(c) < 10 ? c.toLocaleString('pt-BR', { maximumFractionDigits: 1 }) : Math.round(c).toLocaleString('pt-BR')) + unit();
   }
+  function unit() { return S.cur && S.cur.unit === 'ex' ? 'ex' : 'c'; }
   function save() { try { localStorage.setItem('bau-state', JSON.stringify({ snaps: S.snaps.slice(-5), hist: S.hist })); } catch (e) {} }
   function restore() { try { var o = JSON.parse(localStorage.getItem('bau-state') || 'null'); if (o && o.snaps && o.snaps.length) { S.snaps = o.snaps; S.hist = o.hist || []; return true; } } catch (e) {} return false; }
 
@@ -255,8 +256,9 @@ th.cnum{text-align:right}
     throw new Error(name + ' não parece um arquivo do script.');
   }
   function histPoints() {
-    var pts = S.hist.map(function (h) { return { t: h.time, d: h.divine ? h.total / h.divine : 0 }; });
-    S.snaps.forEach(function (s) { if (!pts.some(function (p) { return p.t === s.time; })) pts.push({ t: s.time, d: s.divine ? s.total / s.divine : 0 }); });
+    var lg = S.cur && S.cur.league;
+    var pts = S.hist.filter(function (h) { return !h.league || !lg || h.league === lg; }).map(function (h) { return { t: h.time, d: h.divine ? h.total / h.divine : 0 }; });
+    S.snaps.forEach(function (s) { if ((!lg || s.league === lg) && !pts.some(function (p) { return p.t === s.time; })) pts.push({ t: s.time, d: s.divine ? s.total / s.divine : 0 }); });
     return pts.sort(function (a, b) { return a.t < b.t ? -1 : 1; });
   }
   function select(snap) {
@@ -281,7 +283,7 @@ th.cnum{text-align:right}
     var inTabs = s.items.filter(function (it) { return S.tabsOn[it.tab]; });
     var tot = inTabs.reduce(function (a, it) { return a + it.total; }, 0);
     $('total').textContent = (s.divine ? (tot / s.divine).toLocaleString('pt-BR', { maximumFractionDigits: 1 }) : 0) + ' divine';
-    $('totalc').innerHTML = Math.round(tot).toLocaleString('pt-BR') + ' chaos · Divine a ' + Math.round(s.divine) + 'c' + (s.demo ? ' · <span class="demo-flag">exemplo com itens fictícios</span>' : '');
+    $('totalc').innerHTML = Math.round(tot).toLocaleString('pt-BR') + (unit() === 'ex' ? ' exalted' : ' chaos') + ' · Divine a ' + Math.round(s.divine) + unit() + (s.demo ? ' · <span class="demo-flag">exemplo com itens fictícios</span>' : '');
     $('when').textContent = new Date(s.time).toLocaleString('pt-BR') + ' · ' + s.league;
     // breakdown
     var cats = {}, icons = {};
