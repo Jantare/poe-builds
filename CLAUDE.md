@@ -22,7 +22,7 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
   - `bau/`: **Meu Baú** — `bau.py` vira `bau.exe` pelo workflow `bau-exe.yml` (release `bau-latest`, com autoteste no Windows). Valor do baú por aba + **verificador de preço** (Ctrl+C no item → preço do poe.ninja; `bau/precheck.py`). Ligas vêm da API oficial + poe.ninja; `CURRENT_LEAGUES` e `APP_VERSION` em `bau.py`.
   - `preco/`: guia do verificador do Baú + Awakened PoE Trade.
   - `craft/`: simulador de craft (Monte Carlo com pesos do PoB).
-  - `poe2/`: **plano para o PoE 2 1.0** (ver abaixo).
+  - `poe2/`: **o site agora é PoE 2 primeiro** (10/12): a home abre com a seção PoE 2 e o PoE 1 fica abaixo (`#poe1`). `poe2/index.html` (plano, notas da 1.0, farm), `poe2/spark-comet.html` (guia da build do AP, gerado por `python3 -I tools/gen_poe2.py` a partir do PoB `data/pob/poe2-ap-spark-comet.txt`, com gemas e pontos de cada etapa), `poe2/checklist.html` (cópia do checklist do artifact, com localStorage).
 
 ## Como gerar e testar (cuidados)
 - Builds: `python3 -I tools/gen_site.py <tree.json 3.29 do PoB> tools/spark-source.html`.

@@ -34,7 +34,7 @@ def head(title, desc, depth):
 <body>
 <header class="topbar"><div class="in">
   <a class="brand" href="{up}">PoE Builds</a>
-  <div class="links"><a href="{up}">Início</a><a href="{up}#builds">Seguras</a><a href="{up}#youtube">YouTube</a><a href="{up}#apostas">Apostas</a><a href="{up}farm/">Farm</a><a href="{up}craft/">Craft</a><a href="{up}bau/">Baú</a><a href="{up}preco/">Preço</a><a href="{up}mercado/">Mercado</a><a href="{up}#ferramentas">Ferramentas</a></div>
+  <div class="links"><a href="{up}">Início</a><a href="{up}poe2/">PoE 2</a><a href="{up}poe2/spark-comet.html">Spark Comet</a><a href="{up}poe2/checklist.html">Checklist</a><a href="{up}#poe1">PoE 1</a><a href="{up}#builds">Seguras</a><a href="{up}#youtube">YouTube</a><a href="{up}#apostas">Apostas</a><a href="{up}farm/">Farm</a><a href="{up}craft/">Craft</a><a href="{up}bau/">Baú</a><a href="{up}preco/">Preço</a><a href="{up}mercado/">Mercado</a><a href="{up}#ferramentas">Ferramentas</a></div>
 </div></header>
 '''
 
@@ -192,10 +192,12 @@ tools = re.search(r'<div class="toolgrid">.*?</div>\s*\n\s*\n', SPARK, re.S)
 toolgrid = tools.group(0) if tools else ''
 index = head('PoE Builds', 'Builds de Path of Exile 3.30 com árvore, crafting e leveling, mais um simulador de craft.', 0) + f'''<div class="wrap wide">
 <header>
-  <div class="eyebrow">Path of Exile 1 · 3.30 Covens of Umbra</div>
+  <div class="eyebrow">Path of Exile 2 · 1.0 e Path of Exile 1 · 3.30</div>
   <h1>PoE Builds</h1>
-  <p class="lede">Nossas builds para a liga, com árvore real, ascensão, gemas, equipamento, craft e leveling. Mais um simulador de craft com os pesos reais dos mods.</p>
+  <p class="lede">Agora o foco é o PoE 2: a nossa build da 1.0, o checklist da campanha e o plano de farm. Mais abaixo ficam as builds e ferramentas do PoE 1.</p>
 </header>
+<section id="poe2"><h2>Path of Exile 2 · 1.0</h2><p>A liga começa em 11/12 às 16h (Brasília). Nossa build é a <b>Spark Comet Stormweaver</b> do AnimePrincess.</p><div class="cards"><a class="card" href="poe2/spark-comet.html"><span class="cls">Sorceress · Stormweaver</span><h3>Spark Comet Stormweaver</h3><p>Guia completo em português: gemas e pontos de cada ato, weapon sets, troca para Spark e Comet, equipamento e regex. Com PoB.</p><span class="pill ok">Nossa build</span></a><a class="card" href="poe2/checklist.html"><span class="cls">Para usar jogando</span><h3>Checklist da campanha</h3><p>Ato por ato até o Comet. Marca o que já fez; fica salvo no navegador.</p><span class="pill new">Checklist</span></a><a class="card" href="poe2/"><span class="cls">Plano</span><h3>Nosso PoE 2</h3><p>O que mudou na 1.0, farm de Ritual + Breach atrás de Headhunter e Mageblood, mecânicas e Atlas.</p><span class="pill new">1.0</span></a></div></section>
+<h2 id="poe1" style="margin-top:36px;font-size:30px">Path of Exile 1 · 3.30 Covens of Umbra</h2>
 <section id="builds"><h2>Mais seguras</h2><p>As mais fortes da 3.29 que <b>não levaram nerf</b> na 3.30. Gemas, árvore e itens vêm do Path of Building dos autores dos guias.</p><div class="cards">{"".join(safe_cards)}</div></section>
 <section id="youtube"><h2>Do YouTube (3.30)</h2><p>Os vídeos de league start da 3.30 mais vistos que trazem Path of Building completo, com árvore e gemas por ato. Lista tirada do poebuilds.cc, que reúne as builds dos vídeos.</p><div class="cards">{"".join(yt_cards)}</div></section>
 <section id="apostas"><h2>Apostas para a 3.30</h2><p>Builds pensadas para as mudanças da 3.30. Podem ser mais fortes, mas têm mais risco. A árvore é real; gemas e itens são rascunho.</p><div class="cards">{"".join(cards)}</div></section>
