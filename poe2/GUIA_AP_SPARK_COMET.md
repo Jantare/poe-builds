@@ -158,3 +158,41 @@ Enquanto o boss está invulnerável (animação de entrada):
 
 ## Depois
 O AP vai lançar o guia em vídeo, uma página com o personagem dele ao vivo na liga e variações de endgame (Ice Nova, Arc, fogo). Ele joga essa build na liga desde o lançamento (Twitch/YouTube).
+
+## Pontos da árvore por etapa (do PoB do guia)
+O código PoB do guia está em `poe2/pob_ap_spark_comet.txt`. Para ver, importar no Path of Building do PoE 2 e trocar a árvore no seletor. **A árvore é a da 0.5**, porque o PoB ainda não tem a da 1.0: confirmar os nomes no jogo.
+- **Ato 1**:
+  - Notables: Stripped Defences, Raw Power, Potent Incantation, Elemental Force, Practiced Signs. O resto é spell/elemental damage.
+  - Set 1: spell damage + Potent Incantation.
+  - Set 2: Stripped Defences + Exposure Effect.
+- **Ato 2**:
+  - Ascendância Constant Gale.
+  - Notables: Secrets of the Orb (3º Orb), Empowering Infusions, Overexposure, Open Mind. 1º jewel.
+  - Set 1: Empowering Infusions + dano com infusão.
+  - Set 2: Overexposure + área de magia.
+- **Ato 3**:
+  - Ascendância Storm's Recollection.
+  - Notables: Stormcharged, All Natural, Stormbreaker, Sacrificial Blood.
+  - Set 1: Stormbreaker + Breaking Point.
+  - Set 2: Roil + duração.
+- **Ato 4**:
+  - Notables: Pure Energy, Anticipation (Seal), mais penetração.
+  - Set 1: 3× penetração elemental.
+  - Set 2: Chronomancy + duração.
+- **Ato 5**:
+  - Notable: Dampening Shield.
+  - Set 1: Echoing Frost, Echoing Flames, Echoing Thunder.
+  - Set 2: Lingering Horror.
+- **Ato 6**:
+  - **Elemental Equilibrium** (keystone). 2º jewel.
+  - Set 1: Alternating Current + shock/mana.
+  - Set 2: Master of Hexes + curse.
+- **Mapas: Spark**:
+  - Ascendância Shaper of Storms + Strike Twice.
+  - Notables: Branching Bolts, Melding, Insightfulness, Illuminated Crown.
+  - Sai Anticipation.
+- **Mapas: Comet**:
+  - Respec de ~35 pontos. Saem Secrets of the Orb, Branching Bolts, Empowering Infusions, Potent Incantation, Master of Hexes, Illuminated Crown, Sacrificial Blood.
+  - Entram freeze (Inescapable Cold, Thin Ice, Heavy Frost, Climate Change, Affliction Enforcer), ES/mana (Enhanced Barrier, Ether Flow, Preservation), Chaos Inoculation e o 3º jewel.
+  - Set 1 em frio: Endless Blizzard, Glaciation, Chilled to the Bone, cold damage.
+  - Set 2: Lingering Whispers + duração de curse.
