@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Buscar itens · PoE Builds</title>
+<meta name="description" content="Buscas prontas no trade do PoE 2 para melhorar a Spark Comet Stormweaver: cajado, ES, Spirit, resistência, uniques da build e os pedidos feitos durante a liga.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap">
+<link rel="stylesheet" href="../assets/style.css">
+<script src="../assets/nav.js" defer></script>
+<style>
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+.cfg label{display:grid;gap:4px;font-size:.8rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.cfg input{font:inherit;font-size:1rem;color:var(--fg);background:var(--sunken);border:1px solid var(--line);border-radius:8px;padding:9px 10px;min-width:0;text-transform:none;letter-spacing:0}
+.srch{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.sc{display:grid;gap:8px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0}
+.sc h3{margin:0;font-size:1rem}
+.sc p{margin:0;color:var(--muted);font-size:.92rem}
+.sc ul{margin:0;padding-left:18px;font-size:.9rem;color:var(--muted)}
+.sc a.go{justify-self:start;display:inline-block;background:var(--accent);color:var(--bg);font-weight:600;text-decoration:none;border-radius:8px;padding:8px 12px;margin-top:4px}
+.sc a.go:hover{filter:brightness(1.1)}
+.sc .tag{font-family:var(--f-mono);font-size:.75rem;color:var(--muted)}
+.ped{border-left:3px solid var(--accent)}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="in">
+  <a class="brand" href="../">PoE Builds</a>
+  <div class="links"><a href="../">Início</a><a href="./">PoE 2</a><a href="spark-comet.html">Spark Comet</a><a href="checklist.html">Checklist</a><a href="itens.html" aria-current="page">Buscar itens</a><a href="../mercado/">Mercado</a><a href="../#poe1">PoE 1</a></div>
+</div></header>
+
+<div class="wrap wide">
+<header class="hero">
+<div>
+<div class="eyebrow">PoE 2 · 1.0 · Spark Comet Stormweaver</div>
+<h1>Buscar itens</h1>
+<p class="lede">Buscas prontas no trade do PoE 2 para melhorar a build. Preencha a liga, o seu nível e quanto quer gastar: os botões já abrem o trade filtrado. Quando precisar de algo específico, é só pedir no chat que a busca nova aparece em <a href="#pedidos">Pedidos</a>.</p>
+</div>
+</header>
+
+<section>
+<h2>Seus dados</h2>
+<div class="cfg">
+  <label for="lg">Liga (nome exato do trade)<input id="lg" value="Standard" autocomplete="off"></label>
+  <label for="lvl">Seu nível<input id="lvl" type="number" min="1" max="100" placeholder="ex.: 45"></label>
+  <label for="max">Preço máximo (exalted)<input id="max" type="number" min="0" placeholder="sem limite"></label>
+</div>
+<p class="sub" style="margin-top:8px">Fica salvo neste navegador. Na liga nova, troque "Standard" pelo nome que aparece no trade. O nível limita o requisito do item (para poder usar na hora). O preço é em Exalted, que é o padrão do trade do PoE 2.</p>
+</section>
+
+<section id="pedidos">
+<h2>Pedidos</h2>
+<p>Buscas feitas no chat durante a liga. A mais nova fica em cima.</p>
+<div class="srch" id="pedlist"></div>
+</section>
+
+<section>
+<h2>Cajado (a peça mais importante)</h2>
+<p class="sub">Ordenado pela soma ponderada: quanto mais mods bons, mais em cima. Os pesos seguem a prioridade do guia do AP.</p>
+<div class="srch" data-group="cajado"></div>
+</section>
+
+<section>
+<h2>Defesa: ES, Spirit e resistência</h2>
+<div class="srch" data-group="defesa"></div>
+</section>
+
+<section>
+<h2>Joias, cinto e botas</h2>
+<div class="srch" data-group="joias"></div>
+</section>
+
+<section>
+<h2>Uniques e runas da build</h2>
+<div class="srch" data-group="uniques"></div>
+</section>
+
+<section>
+<h2>Como usar</h2>
+<ul>
+  <li>O trade abre no seu navegador, logado na sua conta. O site da GGG às vezes pede para confirmar que você não é robô: é normal.</li>
+  <li>Os mínimos são um ponto de partida. Se não aparecer nada, apague um filtro no próprio trade; se aparecer coisa demais, aumente um mínimo.</li>
+  <li>Resistência: o trade soma tudo (inclusive "todas as resistências"), então o filtro "resistência total" pega qualquer combinação.</li>
+  <li>Precisa de algo diferente? Diga no chat, por exemplo: "acha um elmo com 150 de ES e 2 resistências até 20 ex". A busca aparece em Pedidos.</li>
+</ul>
+</section>
+
+<footer>Códigos dos mods do trade: dados do <a href="https://github.com/Kvan7/Exiled-Exchange-2" target="_blank" rel="noopener">Exiled Exchange 2</a>. Não é afiliado à Grinding Gear Games.</footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  // ids do trade do PoE 2
+  var S = {
+    lvlSpell: 'explicit.stat_124131830', lvlLight: 'explicit.stat_1545858329', lvlCold: 'explicit.stat_2254480358',
+    spellDmg: 'explicit.stat_2974417149', lightDmg: 'explicit.stat_2231156303', coldDmg: 'explicit.stat_3291658075',
+    eleDmg: 'explicit.stat_3141070085', cast: 'explicit.stat_2891184298', xFire: 'explicit.stat_3015669065',
+    manaRegen: 'explicit.stat_789117908', spirit: 'explicit.stat_2704225257', ms: 'pseudo.pseudo_increased_movement_speed',
+    res: 'pseudo.pseudo_total_elemental_resistance', es: 'pseudo.pseudo_total_energy_shield', mana: 'pseudo.pseudo_total_mana',
+    life: 'pseudo.pseudo_total_life', charm: 'explicit.stat_2582079000', esRecharge: 'explicit.stat_1782086450',
+    freeze: 'explicit.stat_473429811', int: 'explicit.stat_328541901'
+  };
+  var and = function (list) { return { type: 'and', filters: list.map(function (f) { return { id: f[0], value: f[1] == null ? {} : { min: f[1] } }; }) }; };
+  var weight = function (list) { return { type: 'weight', filters: list.map(function (f) { return { id: f[0], value: { weight: f[1] } }; }) }; };
+
+  // ---------------------------------------------------------------- buscas fixas
+  var GROUPS = {
+    cajado: [
+      { t: 'Cajado da campanha', d: 'Nível de magias > cast speed > spell damage > extra > mana regen.', cat: 'weapon.staff',
+        stats: [weight([[S.lvlSpell, 30], [S.lvlLight, 15], [S.cast, 2], [S.spellDmg, 1], [S.eleDmg, 0.8], [S.xFire, 2], [S.manaRegen, 0.3]])], sortw: true },
+      { t: 'Cajado para Spark (mapas)', d: 'Nível de magias/raio > spell/lightning damage > cast speed > extra > mana regen.', cat: 'weapon.staff',
+        stats: [weight([[S.lvlSpell, 30], [S.lvlLight, 25], [S.spellDmg, 1], [S.lightDmg, 1], [S.cast, 1.6], [S.xFire, 1.5], [S.manaRegen, 0.3]])], sortw: true },
+      { t: 'Cajado para Comet (CoEA)', d: 'Nível de magias > spell/cold/elemental > cast speed > extra fire (ignite) > nível de frio.', cat: 'weapon.staff',
+        stats: [weight([[S.lvlSpell, 30], [S.lvlCold, 20], [S.spellDmg, 1], [S.coldDmg, 1], [S.eleDmg, 1], [S.cast, 1.6], [S.xFire, 3], [S.manaRegen, 0.3]])], sortw: true },
+      { t: 'Chiming Staff (set 2)', d: 'Só para o Sigil of Power. Pegue o mais barato.', type: 'Chiming Staff', sortp: true }
+    ],
+    defesa: [
+      { t: 'Peito com ES + Spirit', d: 'Ajuda a fechar os 160 de Spirit do Comet (o peito dá ~40).', cat: 'armour.chest',
+        stats: [and([[S.es, 150], [S.spirit, 20], [S.res, 30]])] },
+      { t: 'Peito com ES', d: 'Antes de precisar de Spirit: ES alto e resistência.', cat: 'armour.chest', stats: [and([[S.es, 200], [S.res, 40]])] },
+      { t: 'Elmo com ES', d: 'ES e resistência.', cat: 'armour.helmet', stats: [and([[S.es, 80], [S.res, 40]])] },
+      { t: 'Luvas com ES', d: 'ES e resistência.', cat: 'armour.gloves', stats: [and([[S.es, 50], [S.res, 40]])] },
+      { t: 'Foco com ES (se usar varinha)', d: 'Só se trocar o cajado por varinha + foco.', cat: 'armour.focus', stats: [and([[S.es, 50], [S.res, 20]])] }
+    ],
+    joias: [
+      { t: 'Botas com movement speed', d: 'Movement speed primeiro, depois ES e resistência.', cat: 'armour.boots', stats: [and([[S.ms, 25], [S.res, 30]])] },
+      { t: 'Botas (barato, campanha)', d: 'Qualquer bota com 10% ou mais de movement speed.', cat: 'armour.boots', stats: [and([[S.ms, 10]])], sortp: true },
+      { t: 'Anel de resistência', d: 'Resistência + mana. Para o lado do Call of the Brotherhood.', cat: 'accessory.ring', stats: [and([[S.res, 60], [S.mana, 40]])] },
+      { t: 'Anel de dano', d: 'Cast speed ou dano de frio/raio, com resistência.', cat: 'accessory.ring',
+        stats: [and([[S.res, 30]]), weight([[S.cast, 2], [S.coldDmg, 1], [S.lightDmg, 1], [S.manaRegen, 0.3]])], sortw: 1 },
+      { t: 'Amuleto de caster', d: 'Nível de magias, cast speed, spell damage, Spirit, ES, mana regen.', cat: 'accessory.amulet',
+        stats: [weight([[S.lvlSpell, 30], [S.cast, 2], [S.spellDmg, 1], [S.spirit, 1.2], [S.es, 0.3], [S.manaRegen, 0.3], [S.res, 0.4]])], sortw: true },
+      { t: 'Cinto com slot de charm', d: 'Resistência e +1 charm.', cat: 'accessory.belt', stats: [and([[S.charm, 1], [S.res, 40]])] }
+    ],
+    uniques: [
+      { t: 'Call of the Brotherhood', d: 'O anel da build: raio vira frio, tudo congela. Peça-chave do Comet.', name: 'Call of the Brotherhood', type: 'Topaz Ring', sortp: true },
+      { t: "Ventor's Gamble", d: '+20 de Spirit (versão com Spirit) e resistência.', name: "Ventor's Gamble", type: 'Gold Ring', stats: [and([[S.spirit, 1]])], sortp: true },
+      { t: 'Desert Rune', d: 'Gain as extra fire (ignite para o CoEA). Dá para pôr 2 no cajado.', type: 'Desert Rune', sortp: true },
+      { t: 'Iron Rune', d: 'Spell damage no cajado.', type: 'Iron Rune', sortp: true },
+      { t: 'Yoke of Suffering', d: 'Opcional e barato: +20% de dano recebido por ailment no inimigo.', name: 'Yoke of Suffering', type: 'Bloodstone Amulet', sortp: true },
+      { t: 'Heart of the Well', d: 'Jewel com gain as extra fire (outra fonte de ignite).', name: 'Heart of the Well', type: 'Diamond', sortp: true },
+      { t: 'Glowswarm', d: 'Anel: mana e Guard no flask.', name: 'Glowswarm', type: 'Lazuli Ring', sortp: true },
+      { t: 'Birthright Buckle', d: 'Cinto: ajuda na mana pelo flask.', name: 'Birthright Buckle', type: 'Wide Belt', sortp: true },
+      { t: 'Goldrim', d: 'Elmo barato de resistência na campanha.', name: 'Goldrim', type: 'Felt Cap', sortp: true },
+      { t: 'Wanderlust', d: 'Botas de começo de jogo.', name: 'Wanderlust', type: 'Wrapped Sandals', sortp: true }
+    ]
+  };
+
+  // ---------------------------------------------------------------- pedidos (preenchidos pelo Claude quando você pede no chat)
+  var PEDIDOS = [
+    // { t: 'Elmo 150 ES + 2 res', data: '11/12', d: 'Pedido no chat.', cat: 'armour.helmet', stats: [and([[S.es, 150], [S.res, 60]])] }
+  ];
+
+  // ---------------------------------------------------------------- monta o link
+  var $ = function (id) { return document.getElementById(id); };
+  var KEY = 'poe2-itens-cfg';
+  function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ lg: $('lg').value, lvl: $('lvl').value, max: $('max').value })); } catch (e) {} }
+  function url(s) {
+    var q = { status: { option: 'online' }, stats: s.stats ? JSON.parse(JSON.stringify(s.stats)) : [{ type: 'and', filters: [] }], filters: {} };
+    if (s.name) q.name = s.name;
+    if (s.type) q.type = s.type;
+    if (s.cat) q.filters.type_filters = { filters: { category: { option: s.cat } } };
+    var lvl = parseInt($('lvl').value, 10), max = parseFloat($('max').value);
+    if (lvl > 0 && !s.name) q.filters.req_filters = { filters: { lvl: { max: lvl } } };
+    if (max > 0) q.filters.trade_filters = { filters: { price: { max: max } } };
+    var sort = { price: 'asc' };
+    if (s.sortw) { sort = {}; sort['statgroup.' + (s.stats.length - 1)] = 'desc'; }
+    var body = { query: q, sort: sort };
+    var lg = ($('lg').value || 'Standard').trim();
+    return 'https://www.pathofexile.com/trade2/search/poe2/' + encodeURIComponent(lg) + '?q=' + encodeURIComponent(JSON.stringify(body));
+  }
+  var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  function card(s, ped) {
+    return '<div class="sc' + (ped ? ' ped' : '') + '">' + (s.data ? '<span class="tag">' + esc(s.data) + '</span>' : '') +
+      '<h3>' + esc(s.t) + '</h3><p>' + esc(s.d || '') + '</p>' +
+      '<a class="go" target="_blank" rel="noopener" href="' + esc(url(s)) + '">Abrir no trade ↗</a></div>';
+  }
+  function render() {
+    document.querySelectorAll('[data-group]').forEach(function (el) {
+      el.innerHTML = GROUPS[el.getAttribute('data-group')].map(function (s) { return card(s); }).join('');
+    });
+    $('pedlist').innerHTML = PEDIDOS.length ? PEDIDOS.map(function (s) { return card(s, true); }).join('')
+      : '<p class="sub">Nenhum pedido ainda. Na liga, peça no chat e a busca aparece aqui.</p>';
+  }
+  var c = load();
+  if (c.lg) $('lg').value = c.lg;
+  if (c.lvl) $('lvl').value = c.lvl;
+  if (c.max) $('max').value = c.max;
+  ['lg', 'lvl', 'max'].forEach(function (id) { $(id).addEventListener('input', function () { save(); render(); }); });
+  render();
+})();
+</script>
+</body>
+</html>

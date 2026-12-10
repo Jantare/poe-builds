@@ -110,7 +110,7 @@ HEAD = '''<!doctype html>
 <body>
 <header class="topbar"><div class="in">
   <a class="brand" href="../">PoE Builds</a>
-  <div class="links"><a href="../">Início</a><a href="./">PoE 2</a><a href="spark-comet.html"{a1}>Spark Comet</a><a href="checklist.html">Checklist</a><a href="../mercado/">Mercado</a><a href="../#poe1">PoE 1</a></div>
+  <div class="links"><a href="../">Início</a><a href="./">PoE 2</a><a href="spark-comet.html"{a1}>Spark Comet</a><a href="checklist.html">Checklist</a><a href="itens.html">Buscar itens</a><a href="../mercado/">Mercado</a><a href="../#poe1">PoE 1</a></div>
 </div></header>
 '''
 
