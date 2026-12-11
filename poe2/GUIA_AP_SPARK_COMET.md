@@ -124,6 +124,12 @@ Na campanha: **Ember Fusillade + Orb of Storms**. Nos mapas: troca para **Spark 
   - Campanha: nível de todas as magias > cast speed > spell/elemental damage > gain as extra > nível de fogo/raio > mana regen.
   - Spark: nível de magias/raio > spell/lightning damage > cast speed > gain as extra > mana regen.
   - Comet: nível de magias > spell/cold/elemental > cast speed > **extra fire** > extra cold > nível de raio/frio > mana regen. Com o anel, mods de **frio** passam a valer mais que de raio.
+- **Buff de última hora (vídeo do AP de 10/12, véspera do lançamento)**:
+  - Cajado: o **mod rúnico** dá até **99% more spell damage**. Um mod só **dobra o dano** (perder 2 níveis de gema era ~20%). Segundo o AP, isso põe a Stormweaver no tier S.
+  - Prefixo híbrido: **40% more damage + bastante mana**. Vale mesmo sem build de mana.
+  - Varinha até 60% more, foco até 20% more: 80% somados, contra 100% do cajado, mas o foco dá ES e defesa. O AP prefere **cajado** (todo o dinheiro numa peça) e recomenda craftar no **Leakart**. Varinha + foco quando tiver dinheiro.
+  - O mod é novo: ainda não está nos dados do trade que usamos (Exiled Exchange 2). Na liga, buscar pelo texto no próprio trade.
+- **Segredos da campanha (doc "PoE 2 Campaign Secrets" do AP, 15 itens garantidos em ordem)**: na área logo depois do Miller sai uma **2ª gema de skill nível 1** (enfrentar a primeira bruxa com Spark + Frost Bomb); na área seguinte, **suporte garantido** (~30% de dano); no ato 2, um **3º suporte** cedo; no ato 3, **Lesser Jeweller's** garantido; no ato 4, **Greater Jeweller's** (no skill principal). O link do doc está na descrição do vídeo (o site do vídeo é bloqueado aqui: pedir o link ao usuário).
 - **1.0**: nível de gema virou prefixo e ficou menor, e spell damage virou "more". Não fixar só no nível de gema.
 - **Runas de arma**: Iron (spell damage 25/40/50/60%), Desert/Glacial/Storm (extra fogo/frio/raio 12–18%). As mesmas runas em outras peças dão resistência.
 - **Amuleto**: nível de magias, cast speed, spell damage, Spirit, ES, vida (antes do CI), mana regen.
