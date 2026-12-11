@@ -1,0 +1,4 @@
+live_config.json
+live_config.json.tmp
+live.log
+__pycache__/
