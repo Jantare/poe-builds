@@ -174,7 +174,7 @@ function renderRows(list) {
       <td><input type="checkbox" class="switch" data-tog="${s.key}" ${s.enabled ? 'checked' : ''}></td>
       <td><div class="name">${esc(s.name.replace(' (opcional)', ''))}${s.optional ? ' <span class="opt">(opcional)</span>' : ''}${s.custom ? ' <span class="opt">(link)</span>' : ''}</div>
           <div>${badge(s)} <span class="msg ${s.state === 'erro' ? 'err' : ''}">${esc(s.msg)}</span></div></td>
-      <td>${s.custom ? '' : num('max_price', s.max_price, CFG.budget || '')}</td>
+      <td>${s.custom ? '' : num('max_price', s.max_price, s.uses_budget ? (CFG.budget || '') : 'sem teto')}</td>
       <td>${s.custom ? '' : num('max_level', s.max_level, CFG.level || '', s.uses_level)}</td>
       <td>${s.min_weight === null || s.min_weight === undefined ? '' : num('min_weight', s.min_weight, s.default_weight)}</td>
       <td class="cnt">${s.new || ''}</td>

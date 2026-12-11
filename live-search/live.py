@@ -67,6 +67,9 @@ SEARCHES = [
     dict(key='chiming', name='Chiming Staff (set 2)', type='Chiming Staff'),
     dict(key='yoke', name='Yoke of Suffering (opcional)', unique='Yoke of Suffering', type='Bloodstone Amulet', optional=True),
     dict(key='heart', name='Heart of the Well (opcional)', unique='Heart of the Well', type='Diamond', level=False, optional=True),
+    # itens caros: sem filtro de nível e sem o orçamento geral (só o preço máximo da própria linha)
+    dict(key='mageblood', name='Mageblood', unique='Mageblood', type='Utility Belt', level=False, budget=False),
+    dict(key='headhunter', name='Headhunter', unique='Headhunter', type='Heavy Belt', level=False, budget=False),
 ]
 BY_KEY = {s['key']: s for s in SEARCHES}
 
@@ -95,7 +98,7 @@ def build_query(d, st, cfg):
     lvl = st.get('max_level') if st.get('max_level') not in (None, '') else cfg.get('level')
     if d.get('level', True) and lvl:
         q['filters']['req_filters'] = {'filters': {'lvl': {'max': int(lvl)}}}
-    price = st.get('max_price') if st.get('max_price') not in (None, '') else cfg.get('budget')
+    price = st.get('max_price') if st.get('max_price') not in (None, '') else (cfg.get('budget') if d.get('budget', True) else None)
     if price:
         q['filters']['trade_filters'] = {'filters': {'price': {'max': float(price)}}}
     return {'query': q, 'sort': sort}
@@ -494,7 +497,7 @@ def search_list(cfg):
         out.append({'key': d['key'], 'name': d['name'], 'enabled': st.get('enabled', False), 'optional': d.get('optional', False),
                     'max_price': st.get('max_price', ''), 'max_level': st.get('max_level', ''),
                     'min_weight': st.get('min_weight', '') if d.get('weights') else None,
-                    'default_weight': d.get('min_weight'), 'uses_level': d.get('level', True),
+                    'default_weight': d.get('min_weight'), 'uses_level': d.get('level', True), 'uses_budget': d.get('budget', True),
                     'query': build_query(d, st, cfg)})
     for c in cfg.get('custom', []):
         out.append({'key': c['key'], 'name': c['name'], 'enabled': c.get('enabled', False), 'custom': True,
