@@ -253,9 +253,29 @@ class WS:
         status = head.split(b'\r\n')[0].decode('latin-1')
         if ' 101 ' not in status + ' ':
             code = status.split(' ')[1] if len(status.split(' ')) > 1 else '?'
+            try:  # a mensagem que a GGG manda junto ajuda a entender a recusa
+                self.sock.settimeout(3)
+                while len(self.buf) < 400:
+                    chunk = self.sock.recv(4096)
+                    if not chunk:
+                        break
+                    self.buf += chunk
+            except OSError:
+                pass
+            detail = re.sub(r'\s+', ' ', self.buf[:400].decode('utf-8', 'replace')).strip()
+            try:
+                detail = json.loads(detail).get('error', {}).get('message') or detail
+            except Exception:
+                pass
+            try:
+                self.sock.close()
+            except OSError:
+                pass
+            extra = f' — resposta do site: {detail[:200]}' if detail else ''
             if code in ('401', '403'):
-                raise ApiError(f'live recusado ({code}): confira o POESESSID e se está logado')
-            raise ApiError(f'live recusado: {status}')
+                raise ApiError(f'live recusado ({code}): confira o POESESSID; se o "Activate Live Search" do site também falhar, '
+                               f'o live da GGG está fora do ar e o app tenta de novo sozinho{extra}')
+            raise ApiError(f'live recusado: {status}{extra}')
         self.sock.settimeout(None)
         self.closed = False
 
