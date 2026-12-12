@@ -100,7 +100,7 @@
     manaRegen: 'explicit.stat_789117908', spirit: 'explicit.stat_2704225257', ms: 'pseudo.pseudo_increased_movement_speed',
     res: 'pseudo.pseudo_total_elemental_resistance', es: 'pseudo.pseudo_total_energy_shield', mana: 'pseudo.pseudo_total_mana',
     life: 'pseudo.pseudo_total_life', charm: 'explicit.stat_2582079000', esRecharge: 'explicit.stat_1782086450',
-    freeze: 'explicit.stat_473429811', int: 'explicit.stat_328541901'
+    freeze: 'explicit.stat_473429811', int: 'explicit.stat_328541901', resCold: 'pseudo.pseudo_total_cold_resistance'
   };
   var and = function (list) { return { type: 'and', filters: list.map(function (f) { return { id: f[0], value: f[1] == null ? {} : { min: f[1] } }; }) }; };
   var weight = function (list) { return { type: 'weight', filters: list.map(function (f) { return { id: f[0], value: { weight: f[1] } }; }) }; };
@@ -150,6 +150,9 @@
 
   // ---------------------------------------------------------------- pedidos (preenchidos pelo Claude quando você pede no chat)
   var PEDIDOS = [
+    { t: 'Luvas ES + resistência de frio (Karukione)', data: '12/12', d: 'Troca da Pauascale (só tem acurácia e mods de ataque). Frio está em -29%: 30% de frio + 60% de resistência no total, ordenado pelo ES.', cat: 'armour.gloves', stats: [and([[S.resCold, 30], [S.res, 60]]), weight([[S.es, 1]])], sortw: true },
+    { t: 'Anel de resistência no lugar do Rift Knot (Karukione)', data: '12/12', d: 'O Rift Knot só tem dano de ataque. 25% de frio + 70% no total, ordenado por resistência + mana.', cat: 'accessory.ring', stats: [and([[S.resCold, 25], [S.res, 70]]), weight([[S.res, 1], [S.mana, 0.5], [S.cast, 2]])], sortw: true },
+    { t: 'Botas com movement speed + resistência (Karukione)', data: '12/12', d: 'Substituta da Wondertrap (16%): 25% de movement speed + 40% de resistência.', cat: 'armour.boots', stats: [and([[S.ms, 25], [S.res, 40]])] },
     // { t: 'Elmo 150 ES + 2 res', data: '11/12', d: 'Pedido no chat.', cat: 'armour.helmet', stats: [and([[S.es, 150], [S.res, 60]])] }
   ];
 
