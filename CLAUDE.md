@@ -198,6 +198,8 @@ Este arquivo é lido automaticamente em toda sessão nova. Ele existe para ningu
   - Assassin: só o vazamento (Killstreak, Reaper's Touch, Lethal Venom, Prospero's Blade). Master-at-Arms: vazamento fraco ("pode ser falso"): 3º slot de arma e qualidade da arma com efeito extra.
 - **Farm planejada: Ritual + Breach** (escalam com densidade) atrás de **Headhunter e Mageblood**; Omens e uniques novos do Ritual, catalisadores e Genesis Tree da Breach. Atlas da 1.0 com ~75 pontos.
 
+- **Liga 1.0: o usuário terminou a campanha às 00:38 de 12/12** (começou às 16h de 11/12, ~8h40 de jogo). Próximo passo: mapas com Spark e depois montar o CoEA Comet.
+
 ## Pendências
 - PoE 1: escolher a build nova e, se for Static Strike/Tendrils, montar a página a partir do pobb.in do guia; atualizar `NINJA` em `tools/updates_330.py` de tempos em tempos; refazer os filtros quando o NeverSink atualizar os tiers.
 - PoE 2: **notas oficiais saíram (7/12)**. Atualizar a página `poe2/` com o plano final. Nerfs de Spark/CoC/gem level pedem revisar o plano A. Os nós das ascendências novas e os números dos sufixos novos de armas de caster ainda faltam.
